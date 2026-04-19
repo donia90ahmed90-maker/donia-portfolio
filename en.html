@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donia | Designer & Brand Strategist</title>
+    <meta name="description" content="Professional design and photography services — a creative touch for every detail of your project.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://donia-ahmed3.vercel.app/en">
+    <meta property="og:title" content="Donia | Designer & Brand Strategist">
+    <meta property="og:description" content="Professional design and photography services — a creative touch for every detail of your project.">
+    <meta property="og:image" content="https://donia-ahmed3.vercel.app/assets/images/asset1.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://donia-ahmed3.vercel.app/en">
+    <meta property="twitter:title" content="Donia | Designer & Brand Strategist">
+    <meta property="twitter:description" content="Professional design and photography services — a creative touch for every detail of your project.">
+    <meta property="twitter:image" content="https://donia-ahmed3.vercel.app/assets/images/asset1.png">
+
+    <style>
+        /* ===== Modal Windows (Four) ===== */
+        #socialModal, #brandingModal, #adsModal, #videosModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 10, 0.95);
+            backdrop-filter: blur(25px);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+        #socialModal.open, #brandingModal.open, #adsModal.open, #videosModal.open {
+            display: flex;
+        }
+        .social-modal-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-modal-title {
+            color: #c5a47e;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .social-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 42px;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.3s;
+            z-index: 10;
+        }
+        .social-modal-close:hover { color: #c5a47e; }
+
+        /* ===== Swiper Inside Modal ===== */
+        .social-swiper {
+            width: 90%;
+            max-width: 500px;
+        }
+        .social-swiper .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .social-swiper .swiper-slide img {
+            width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            border-radius: 16px;
+            border: 1px solid rgba(197,164,126,0.35);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+        }
+        .social-swiper .swiper-button-next,
+        .social-swiper .swiper-button-prev {
+            color: #c5a47e !important;
+            background: rgba(0,0,0,0.55);
+            width: 46px !important;
+            height: 46px !important;
+            border-radius: 50%;
+            border: 1px solid rgba(197,164,126,0.4);
+        }
+        .social-swiper .swiper-button-next::after,
+        .social-swiper .swiper-button-prev::after {
+            font-size: 15px !important;
+            font-weight: 900;
+        }
+        .social-swiper .swiper-pagination-bullet { background: rgba(197,164,126,0.5); }
+        .social-swiper .swiper-pagination-bullet-active { background: #c5a47e; }
+
+        /* ===== Filter Buttons ===== */
+        .portfolio-filter-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+        .pf-btn {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            padding: 8px 24px;
+            border-radius: 30px;
+            border: 1.5px solid rgba(197,164,126,0.4);
+            background: transparent;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .pf-btn:hover {
+            border-color: #c5a47e;
+            color: #c5a47e;
+        }
+        .pf-btn.active {
+            background: #c5a47e;
+            border-color: #c5a47e;
+            color: #0a0a0f;
+            font-weight: 700;
+        }
+
+        /* ===== Portfolio Cards ===== */
+        .portfolio-grid-ali {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .pf-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 1px solid rgba(197,164,126,0.2);
+            transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.45);
+        }
+        .pf-card { width: clamp(200px, 22%, 280px); aspect-ratio: 3/4; }
+        .pf-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(197,164,126,0.18);
+            border-color: #c5a47e;
+        }
+        .pf-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .pf-card:hover img { transform: scale(1.05); }
+        .pf-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 22px;
+        }
+        .pf-card:hover .pf-card-overlay { opacity: 1; }
+        .pf-card-label {
+            text-align: center;
+        }
+        .pf-card-label h3 {
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            margin: 0 0 5px;
+        }
+        .pf-card-label span {
+            color: #c5a47e;
+            font-size: 0.8rem;
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Filter toggle */
+        .pf-card[data-cat] { display: none; }
+        .pf-card.visible { display: block; }
+    </style>
+</head>
+
+    <body>
+    <div id="scroll-progress"></div>
+    <!-- Header & Navbar -->
+    <header class="header" id="header">
+        <div class="container nav-wrapper">
+            <a href="#home" class="logo">
+                <img src="assets/images/asset1.png" alt="Logo" class="name-logo">
+                Donia
+            </a>
+            <nav class="navbar" id="navbar">
+                <ul class="nav-links">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#portfolio" class="nav-link">My Works</a></li>
+                    <li><a href="#consulting" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="header-controls">
+
+                    <a href="/" class="btn-icon text-bold" aria-label="Switch to Arabic">AR</a>
+                    <a href="#consulting" class="btn btn-primary d-none-mobile">Book Callback</a>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero section relative">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title reveal reveal-up">Donia <br> <span class="text-accent">Designer & Brand Strategist</span>
+                    </h1>
+                    <h2 class="hero-subtitle reveal reveal-up typewriter" data-text="I turn your ideas into visual reality through creative design and strategic thinking.">I turn your ideas into visual reality through creative design and strategic thinking.</h2>
+                    <p class="hero-text reveal reveal-up" style="transition-delay: 0.2s;">Branding, Creative Strategy, and artistic touches — everything you need to make your project stand out.</p>
+                    <div class="hero-actions">
+                        <a href="#portfolio" class="btn btn-primary">View Projects</a>
+                        <a href="#consulting" class="btn btn-outline">Book Consultation</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/1donia.1/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.behance.net/dooniaahmed" target="_blank" rel="noopener" aria-label="Behance"><i
+                                class="fa-brands fa-behance"></i></a>
+                        <a href="https://www.linkedin.com/in/donia-ahmed-621b20296" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/share/18RSHSKQMJ/" target="_blank" rel="noopener" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://wa.me/9647715390598" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                                class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="hero-logo-container reveal reveal-right">
+                    <img src="assets/images/asset1.png" alt="Dunya Brand Logo" class="animated-logo">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- About Section -->
+        <section id="about" class="about section">
+            <div class="container">
+                <div class="section-title text-center reveal reveal-up">
+                    <h2>About Me</h2>
+                    <div class="divider"></div>
+                </div>
+                <div class="about-content text-center max-w-700 mx-auto">
+                    <p class="text-lg mb-4">I'm Donia, a designer dedicated to transforming imagination into tangible visual reality. I focus on merging art with strategy to create brand identities and designs that leave an unforgettable mark.</p>
+                    <div class="skills mb-5 reveal reveal-up" style="transition-delay: 0.2s;">
+                        <span class="skill-tag">Brand Identity</span>
+                        <span class="skill-tag">Social Media Design</span>
+                        <span class="skill-tag">Print Design</span>
+                        <span class="skill-tag">Art Direction</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services section relative">
+            <div class="container">
+                <div class="section-title text-center reveal reveal-up">
+                    <h2>My Services</h2>
+                    <div class="divider"></div>
+                    <p class="section-desc">Providing integrated visual solutions that combine the art of design and the precision of photography.</p>
+                </div>
+                <div class="services-grid reveal reveal-stagger">
+                    <div class="service-card">
+                        <i class="fa-solid fa-camera service-icon"></i>
+                        <h3>Photography</h3>
+                        <p>Product, portrait, and event photography with a high artistic and professional vision.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-bezier-curve service-icon"></i>
+                        <h3>Visual Identity</h3>
+                        <p>Building a unique brand that reflects your project's values and leaves a lasting impression.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-wand-magic-sparkles service-icon"></i>
+                        <h3>Photo Retouching</h3>
+                        <p>Transforming ordinary photos into artworks through advanced editing and manipulation techniques.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-palette service-icon"></i>
+                        <h3>Social Media Design</h3>
+                        <p>Creating attractive visual content for social media platforms that increases audience engagement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio section relative">
+            <div class="container">
+                <div class="section-title text-center reveal reveal-up">
+                    <h2>Some of My Work</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="portfolio-filter-btns reveal reveal-up">
+                    <button class="pf-btn active" data-filter="all">All</button>
+                    <button class="pf-btn" data-filter="social">Social Media</button>
+                    <button class="pf-btn" data-filter="branding">Branding</button>
+                    <button class="pf-btn" data-filter="ads">Ad Results</button>
+                    <button class="pf-btn" data-filter="videos">Videos</button>
+                </div>
+
+                <!-- Portfolio Cards -->
+                <div class="portfolio-grid-ali reveal reveal-stagger" id="portfolio-grid-ali">
+
+                    <!-- Card 1: Social Media -->
+                    <div class="pf-card visible" data-cat="social" onclick="openPortfolioModal('socialModal')">
+                        <img src="assets/images/cover-social.png" alt="Social Media">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label">
+                                <h3>Social Media</h3>
+                                <span>Click to View</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Branding -->
+                    <div class="pf-card visible" data-cat="branding" onclick="openPortfolioModal('brandingModal')">
+                        <img src="assets/images/cover-branding.png" alt="Branding">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label">
+                                <h3>Branding</h3>
+                                <span>Click to View</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Ad Results -->
+                    <div class="pf-card visible" data-cat="ads" onclick="openPortfolioModal('adsModal')">
+                        <img src="assets/images/cover-ads.png" alt="Ad Results">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label">
+                                <h3>Ad Results</h3>
+                                <span>Click to View</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Videos -->
+                    <div class="pf-card visible" data-cat="videos" onclick="openPortfolioModal('videosModal')">
+                        <img src="assets/images/cover-videos.png" alt="Videos">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label">
+                                <h3>Videos</h3>
+                                <span>Click to View</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials section">
+            <div class="container">
+                <div class="section-title text-center reveal reveal-up">
+                    <h2>Client Reviews</h2>
+                    <div class="divider"></div>
+                    <p class="section-desc">What successful partners say about working with Donia.</p>
+                </div>
+                <div class="testimonials-grid reveal reveal-stagger">
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"An amazing experience, punctuality and professionalism in executing the visual identity. I highly recommend working with her."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Ahmed Al-Muhammed</h4>
+                                <span>Tech Company Owner</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Incredible ability to understand project requirements and turn them into attractive designs that reflect the brand's spirit."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Sarah Khalid</h4>
+                                <span>Marketing Manager</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The designs were beyond expectations, continuous communication and fast response. Thank you very much."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Yassin Ali</h4>
+                                <span>Entrepreneur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consulting / Booking Section -->
+        <section id="consulting" class="consulting section">
+            <div class="container">
+                <div class="consulting-wrapper">
+                    <div class="consulting-info">
+                        <h2>Book a Consultation or Service</h2>
+                        <p>Ready to improve your skills or build a unique project identity? Fill out the form and I'll
+                            get back to you shortly.</p>
+                        <ul class="contact-info">
+                            <li><i class="fa-solid fa-envelope"></i> Dooniaahmed96@gmail.com</li>
+                            <li><i class="fa-solid fa-clock"></i> Reply within 24 - 48 hours</li>
+                        </ul>
+                    </div>
+                    <div class="consulting-form-container">
+                        <form id="consulting-form" class="card-form" novalidate>
+                            <div class="form-group row">
+                                <div class="col-half">
+                                    <label for="c-name">Full Name *</label>
+                                    <input type="text" id="c-name" name="name" required>
+                                </div>
+                                <div class="col-half">
+                                    <label for="c-phone">Phone Number *</label>
+                                    <input type="tel" id="c-phone" name="phone" required minlength="8"
+                                        placeholder="e.g. 07xxxxxx">
+                                    <small class="error-msg" id="phone-error">Invalid phone number</small>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="c-email">Email Address *</label>
+                                <input type="email" id="c-email" name="email" required>
+                                <small class="error-msg" id="email-error">Invalid email</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="c-type">Request Type *</label>
+                                <select id="c-type" name="service_type" required>
+                                    <option value="" disabled selected>Select service...</option>
+                                    <option value="Consultation">Design Consultation</option>
+                                    <option value="Branding Request">Branding Service</option>
+                                    <option value="Social Media">Social Media Designs</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="c-msg">Message Summary *</label>
+                                <textarea id="c-msg" name="message" rows="4" required
+                                    placeholder="Write details about your project or inquiry..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <a href="#home">
+                    <img src="assets/images/asset1.png" alt="Logo" class="name-logo" fetchpriority="high" decoding="async">
+                    Donia
+                </a>
+                <p>Designer & Brand Strategist</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/1donia.1/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.behance.net/dooniaahmed" target="_blank" rel="noopener" aria-label="Behance"><i
+                        class="fa-brands fa-behance"></i></a>
+                <a href="https://www.linkedin.com/in/donia-ahmed-621b20296" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/share/18RSHSKQMJ/" target="_blank" rel="noopener" aria-label="Facebook"><i
+                        class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://wa.me/9647715390598" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                        class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Donia. All rights reserved.</p>
+        </div>
+        <a href="#home" class="back-to-top" id="back-to-top" aria-label="Back to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+    </footer>
+
+    <!-- Course Modal -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-course-modal">&times;</span>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox for Portfolio -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" id="close-lightbox">&times;</span>
+        <button class="story-nav prev" id="lightbox-prev" aria-label="Previous image" style="display: none;"><i
+                class="fa-solid fa-chevron-left"></i></button>
+        <img class="lightbox-content" id="lightbox-img" alt="Enlarged Portfolio Image">
+        <button class="story-nav next" id="lightbox-next" aria-label="Next image" style="display: none;"><i
+                class="fa-solid fa-chevron-right"></i></button>
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- Story Viewer Modal -->
+    <div id="story-modal" class="story-modal">
+        <span class="close-story" id="close-story">&times;</span>
+        <button class="story-nav prev" id="story-prev" aria-label="Previous image"><i
+                class="fa-solid fa-chevron-left"></i></button>
+        <div class="story-content">
+            <img id="story-img" src="" alt="Highlight Story">
+        </div>
+        <button class="story-nav next" id="story-next" aria-label="Next image"><i
+                class="fa-solid fa-chevron-right"></i></button>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toast-msg">Sent successfully!</span>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- ===== Modal Carousels ===== -->
+    <div id="socialModal" role="dialog" aria-modal="true" aria-label="Social Media Gallery">
+        <div class="social-modal-inner">
+            <span class="social-modal-close" onclick="closePortfolioModal('socialModal')" title="Close">&times;</span>
+            <p class="social-modal-title"><i class="fa-solid fa-palette"></i> Social Media</p>
+            <div class="swiper social-swiper" id="swiperSocial">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/1.png" alt="Design 1"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/2.png" alt="Design 2"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/3.png" alt="Design 3"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/5.png" alt="Design 4"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/6.png" alt="Design 5"></div>
+                    <div class="swiper-slide"><img loading="lazy" decoding="async" src="assets/images/7.png" alt="Design 7"></div>
+                    <div class="swiper-slide"><img loading="lazy" decoding="async" src="assets/images/8.png" alt="Design 8"></div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="brandingModal" role="dialog" aria-modal="true" aria-label="Branding Gallery">
+        <div class="social-modal-inner">
+            <span class="social-modal-close" onclick="closePortfolioModal('brandingModal')" title="Close">&times;</span>
+            <p class="social-modal-title"><i class="fa-solid fa-bezier-curve"></i> Branding</p>
+            <div class="swiper social-swiper" id="swiperBranding">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/13.png" alt="Branding 1"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/10.png" alt="Branding 2"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/11.png" alt="Branding 3"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/12.png" alt="Branding 4"></div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adsModal" role="dialog" aria-modal="true" aria-label="Ad Results Gallery">
+        <div class="social-modal-inner">
+            <span class="social-modal-close" onclick="closePortfolioModal('adsModal')" title="Close">&times;</span>
+            <p class="social-modal-title"><i class="fa-solid fa-chart-line"></i> Ad Results</p>
+            <div class="swiper social-swiper" id="swiperAds">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/14.png" alt="Ad Result 1"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/15.png" alt="Ad Result 2"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/16.png" alt="Ad Result 3"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/17.png" alt="Ad Result 4"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/18.png" alt="Ad Result 5"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/19.png" alt="Ad Result 6"></div>
+                    <div class="swiper-slide"><img loading="lazy" src="assets/images/20.png" alt="Ad Result 7"></div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- ===== Modal Windows (Videos Grid) ===== -->
+    <style>
+        .videos-modal-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            overflow-y: auto;
+            padding: 20px;
+            max-height: 85vh;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE 10+ */
+        }
+        .videos-modal-grid::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+        .v-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+        }
+    </style>
+    <div id="videosModal" role="dialog" aria-modal="true" aria-label="Videos Gallery">
+        <div class="social-modal-inner">
+            <span class="social-modal-close" onclick="closePortfolioModal('videosModal')" title="Close">&times;</span>
+            <p class="social-modal-title"><i class="fa-solid fa-video"></i> Videos</p>
+            <div class="videos-modal-grid">
+                <!-- Top Row: Company and Vision Clinics -->
+                <div class="v-row">
+                    <a href="https://drive.google.com/drive/folders/1STCGf4sCTeUf2T_lb__TE8_nx6WrW-XV?usp=sharing" target="_blank" class="pf-card" style="display: block;">
+                        <img loading="lazy" src="assets/images/video-companies.png" alt="Company">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label"><h3><i class="fa-solid fa-play"></i> Watch</h3></div>
+                        </div>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1a4AVth9B1Oerj_TYuQ0g8igfSRZ9tTSt?usp=sharing" target="_blank" class="pf-card" style="display: block;">
+                        <img loading="lazy" src="assets/images/video-clinics.png" alt="Vision Clinics">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label"><h3><i class="fa-solid fa-play"></i> Watch</h3></div>
+                        </div>
+                    </a>
+                </div>
+                <!-- Bottom Row: Doctors -->
+                <div class="v-row">
+                    <a href="https://drive.google.com/drive/folders/1pe8U7QaObWOoTdiCg5gLd98SYETcjjCv?usp=sharing" target="_blank" class="pf-card" style="display: block;">
+                        <img loading="lazy" src="assets/images/video-haneen.png" alt="Dr. Haneen">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label"><h3><i class="fa-solid fa-play"></i> Watch</h3></div>
+                        </div>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1mrsMKrwKlirzYG1Dh1CPvrjSW5OB5GlM?usp=sharing" target="_blank" class="pf-card" style="display: block;">
+                        <img loading="lazy" src="assets/images/video-sarah.png" alt="Dr. Sarah">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label"><h3><i class="fa-solid fa-play"></i> Watch</h3></div>
+                        </div>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/16DwmdIlFLo0nZ7TOTeGZSBABi5RgijBA?usp=sharing" target="_blank" class="pf-card" style="display: block;">
+                        <img loading="lazy" src="assets/images/video-ghazwan.png" alt="Dr. Ghazwan">
+                        <div class="pf-card-overlay">
+                            <div class="pf-card-label"><h3><i class="fa-solid fa-play"></i> Watch</h3></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Swiper for each section
+        const swiperInstances = {};
+        function initSwiper(swiperId) {
+            if (!swiperId) return;
+            if (!swiperInstances[swiperId]) {
+                swiperInstances[swiperId] = new Swiper('#' + swiperId, {
+                    loop: true,
+                    grabCursor: true,
+                    speed: 700,
+                    navigation: {
+                        nextEl: '#' + swiperId + ' .swiper-button-next',
+                        prevEl: '#' + swiperId + ' .swiper-button-prev',
+                    },
+                    pagination: {
+                        el: '#' + swiperId + ' .swiper-pagination',
+                        clickable: true,
+                    },
+                    keyboard: { enabled: true },
+                });
+            } else {
+                swiperInstances[swiperId].update();
+            }
+        }
+
+        // Filter Logic
+        document.querySelectorAll('.pf-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.pf-btn').forEach(function(b) { b.classList.remove('active'); });
+                this.classList.add('active');
+
+                var filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.portfolio-grid-ali .pf-card').forEach(function(card) {
+                    if (filter === 'all' || card.getAttribute('data-cat') === filter) {
+                        card.classList.add('visible');
+                    } else {
+                        card.classList.remove('visible');
+                    }
+                });
+            });
+        });
+
+        const modalSwiperMap = {
+            'socialModal':   'swiperSocial',
+            'brandingModal': 'swiperBranding',
+            'adsModal':      'swiperAds'
+        };
+
+        function openPortfolioModal(modalId) {
+            document.getElementById(modalId).classList.add('open');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => initSwiper(modalSwiperMap[modalId]), 120);
+        }
+
+        function closePortfolioModal(modalId) {
+            document.getElementById(modalId).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        Object.keys(modalSwiperMap).forEach(function(id) {
+            document.getElementById(id).addEventListener('click', function(e) {
+                if (e.target === this) closePortfolioModal(id);
+            });
+        });
+        document.getElementById('videosModal').addEventListener('click', function(e) {
+            if (e.target === this) closePortfolioModal('videosModal');
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                Object.keys(modalSwiperMap).forEach(closePortfolioModal);
+                closePortfolioModal('videosModal');
+            }
+        });
+    </script>
+</body>
+
+</html>
